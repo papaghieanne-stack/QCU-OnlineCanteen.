@@ -415,40 +415,12 @@ function showNotification(message) {
 }
 
 // Clear order history
-   // Clear order history
-const clearHistoryButton = document.getElementById("clearHistoryBtn");
-const confirmModal = document.getElementById("confirmModal");
-const confirmMessage = document.getElementById("confirmMessage");
-const cancelOrder = document.getElementById("cancelOrder");
-const confirmOrder = document.getElementById("confirmOrder");
+   const confirmed = confirm(
+    "Are you sure you want to place your order for ₱" +
+    total.toFixed(2) + "?"
+);
 
-if (clearHistoryButton) {
-
-    clearHistoryButton.addEventListener("click", function() {
-
-        confirmMessage.textContent =
-            "Are you sure you want to clear your order history?";
-
-        confirmOrder.textContent = "Yes, Clear";
-
-        confirmModal.style.display = "flex";
-
-        cancelOrder.onclick = function() {
-            confirmModal.style.display = "none";
-        };
-
-        confirmOrder.onclick = function() {
-
-            localStorage.removeItem("orderHistory");
-
-            displayOrderHistory();
-
-            confirmModal.style.display = "none";
-
-            showNotification("Order history cleared successfully!");
-        };
-
-    });
+if (!confirmed) return;
 
 }
 });
