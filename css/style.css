@@ -702,30 +702,73 @@ form select {
     border-radius: 8px;
     cursor: pointer;
 }
-/* ===== RECEIPT MOBILE VIEW ONLY ===== */
-@media (max-width: 480px) {
+/* RECEIPT PHONE LAYOUT */
+@media screen and (max-width: 480px) {
+
     #receipt {
-        padding: 12px;
-        margin-top: 15px;
-        overflow-x: hidden;
+        padding: 10px;
+        margin: 15px 10px;
+        overflow: hidden;
     }
 
-    #receipt table {
+    #receiptContent {
         width: 100%;
-        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    #receiptContent h2 {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    #receiptContent h3 {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    #receiptContent p {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 8px 0;
+    }
+
+    #receiptContent table {
+        width: 100%;
+        min-width: 0 !important;
         table-layout: fixed;
         font-size: 11px;
+        margin-top: 12px;
     }
 
-    #receipt th,
-    #receipt td {
-        padding: 5px 2px;
+    #receiptContent th,
+    #receiptContent td {
+        padding: 6px 3px;
+        text-align: center;
         overflow-wrap: anywhere;
-        word-break: break-word;
     }
 
-    #receipt h2,
-    #receipt h3 {
-        font-size: 17px;
+    #receiptContent th:first-child,
+    #receiptContent td:first-child {
+        width: 45%;
+        text-align: left;
+    }
+
+    #receiptContent th:nth-child(2),
+    #receiptContent td:nth-child(2) {
+        width: 15%;
+    }
+
+    #receiptContent th:nth-child(3),
+    #receiptContent td:nth-child(3) {
+        width: 40%;
+    }
+
+    #receiptContent .receipt-total {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    #receiptContent .receipt-thanks {
+        font-size: 12px;
     }
 }
