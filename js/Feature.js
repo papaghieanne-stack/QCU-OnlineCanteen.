@@ -58,6 +58,7 @@ function showNotification(message) {
     }, 2500);
 }
 
+
 // ===== CART BUTTONS =====
 
 document.addEventListener("click", function(e) {
@@ -393,6 +394,25 @@ document.addEventListener("DOMContentLoaded", function() {
 
         });
     }
+  
+  // ===== FLOATING NOTIFICATION =====
+
+let notificationTimer;
+
+function showNotification(message) {
+    const notification = document.getElementById("notification");
+
+    if (!notification) return;
+
+    notification.textContent = message;
+    notification.classList.add("show");
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(function () {
+        notification.classList.remove("show");
+    }, 2500);
+}
 
     // Clear order history
     const clearHistoryButton = document.getElementById("clearHistoryBtn");
