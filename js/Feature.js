@@ -61,17 +61,12 @@ document.addEventListener("click", function (e) {
 function showNotification(message) {
     const notification = document.getElementById("notification");
 
-    if (!notification) {
-        console.log(message);
-        return;
-    }
+    if (!notification) return;
 
     notification.textContent = message;
     notification.classList.add("show");
 
-    clearTimeout(notification.timer);
-
-    notification.timer = setTimeout(function () {
+    setTimeout(() => {
         notification.classList.remove("show");
     }, 2500);
 }
@@ -432,4 +427,4 @@ document.addEventListener("DOMContentLoaded", function () {
             showNotification("Order history cleared.");
         });
     }
-});
+
