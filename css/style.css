@@ -20,8 +20,6 @@ p {
     color: #66584D;
 }
 
-/* NAVIGATION */
-
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -54,8 +52,6 @@ p {
 .nav-links a.active {
     color: #E99A55;
 }
-
-/* HERO */
 
 .hero {
     text-align: center;
@@ -96,14 +92,11 @@ p {
     color: white;
     transform: translateY(-5px);
 }
-
 section + .btn {
     display: block;
     width: fit-content;
     margin: 30px auto 40px;
 }
-
-/* FEATURES AND CATEGORIES */
 
 .features,
 .categories,
@@ -141,8 +134,7 @@ section + .btn {
 .category-card:hover {
     transform: translateY(-5px);
 }
-
-.feature-container {
+.feature-container{
     list-style: none;
 }
 
@@ -154,8 +146,6 @@ section + .btn {
 .category-container {
     grid-template-columns: repeat(3, 1fr);
 }
-
-/* CTA */
 
 .cta {
     background-color: #F3DFC3;
@@ -176,8 +166,6 @@ section + .btn {
     background-color: #C87932;
     color: white;
 }
-
-/* PAGE HEADER */
 
 .page-header {
     background-color: #F3DFC3;
@@ -200,8 +188,6 @@ section + .btn {
     max-width: 700px;
     margin: auto;
 }
-
-/* MENU */
 
 #search-input {
     width: 80%;
@@ -285,8 +271,6 @@ form button:hover {
     color: white;
 }
 
-/* HOW TO ORDER */
-
 .how-to-order {
     background-color: #F3DFC3;
 }
@@ -297,8 +281,6 @@ form button:hover {
     line-height: 2;
     padding-left: 25px;
 }
-
-/* OLD TABLE PAGE */
 
 body:has(table) {
     padding-bottom: 0;
@@ -314,7 +296,6 @@ body:has(table) > hr {
     margin-left: auto;
     margin-right: auto;
 }
-
 body:has(table) > table {
     max-width: 850px;
     margin-left: auto;
@@ -341,8 +322,6 @@ body:has(table) > hr {
     border-top: 1px solid #DDD0C2;
 }
 
-/* GENERAL TABLE */
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -361,8 +340,6 @@ th, td {
     border: 1px solid #DDD0C2;
 }
 
-/* GENERAL FORMS */
-
 form {
     background-color: white;
     padding: 25px;
@@ -380,8 +357,6 @@ form select {
     border: 1px solid #DDD0C2;
     border-radius: 5px;
 }
-
-/* TEAM */
 
 .team-section {
     padding: 65px 8%;
@@ -432,8 +407,6 @@ form select {
 .team-member p {
     font-size: 14px;
 }
-
-/* CONTACT */
 
 .contact-container {
     display: grid;
@@ -504,8 +477,6 @@ form select {
     color: #5B3823;
 }
 
-/* FOOTER */
-
 .footer {
     background-color: #5B3823;
     color: white;
@@ -519,7 +490,89 @@ form select {
     font-size: 14px;
 }
 
-/* ORDER PAGE */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .feature-container,
+    .category-container,
+    .food-container,
+    .team-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features,
+    .categories,
+    .menu-section,
+    .how-to-order,
+    .team-section {
+        padding: 40px 5%;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        margin: 30px auto;
+    }
+
+    body:has(table) > h3,
+    body:has(table) > p,
+    body:has(table) > h2,
+    body:has(table) > form,
+    body:has(table) > table,
+    body:has(table) > hr {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .feature-container,
+    .category-container,
+    .food-container,
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+
+
+/* ===== ORDER PAGE ===== */
 
 .order-container {
     max-width: 1100px;
@@ -587,54 +640,7 @@ form select {
     margin-top: 25px;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 768px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
-
-    .feature-container,
-    .category-container,
-    .food-container,
-    .team-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .features,
-    .categories,
-    .menu-section,
-    .how-to-order,
-    .team-section {
-        padding: 40px 5%;
-    }
-
-    .contact-container {
-        grid-template-columns: 1fr;
-        margin: 30px auto;
-    }
-
-    body:has(table) > h3,
-    body:has(table) > p,
-    body:has(table) > h2,
-    body:has(table) > form,
-    body:has(table) > table,
-    body:has(table) > hr {
-        width: 90%;
-    }
-
     .order-container {
         margin: 15px;
         padding: 15px;
@@ -643,40 +649,6 @@ form select {
 
     .order-container table {
         min-width: 600px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .feature-container,
-    .category-container,
-    .food-container,
-    .team-container {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .hero {
-        padding: 65px 15px;
-    }
-
-    .hero h1 {
-        font-size: 24px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    th, td {
-        padding: 7px;
     }
 }
 
