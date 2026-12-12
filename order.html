@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Order | QCU Online Canteen</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">QCU CANTEEN</h2>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html">My Order</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<main class="order-container">
+
+    <h3>Your Order, Your Way!</h3>
+
+    <p>
+        Manage your selected food items in one convenient place.
+        Review your cart, update quantities, and check your total
+        before completing your order.
+    </p>
+
+    <hr>
+
+    <h2>SHOPPING CART</h2>
+
+    <p>Your selected food items will appear here.</p>
+
+    <h2>ORDER DETAILS</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody id="order"></tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="3"><b>Total Amount</b></td>
+                    <td><b id="total">₱0.00</b></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <hr>
+
+    <h2>CHECKOUT INFORMATION</h2>
+
+    <p>Please provide your information before placing your order.</p>
+
+    <form id="checkoutForm">
+
+        <label for="fullname">Full Name:</label>
+        <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            required
+        >
+
+        <label for="customerID">Student/Faculty ID (Optional):</label>
+        <input
+            type="text"
+            id="customerID"
+            name="customerID"
+        >
+
+        <label for="customerType">Customer Type:</label>
+        <select id="customerType" name="customerType" required>
+            <option value="Student">Student</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Staff">Staff</option>
+            <option value="Visitor">Visitor</option>
+        </select>
+
+        <label for="pickupTime">Preferred Pickup Time:</label>
+        <input
+            type="time"
+            id="pickupTime"
+            name="pickupTime"
+            required
+        >
+
+        <label for="payment">Payment Method:</label>
+        <select id="payment" name="payment" required>
+            <option value="Cash">Cash</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+        </select>
+
+        <p>
+            Please ensure your order and customer information
+            are correct before submitting.
+        </p>
+
+        <button type="submit" id="checkoutBtn" class="checkout-btn">
+            PLACE ORDER
+        </button>
+
+    </form>
+
+    <hr>
+
+    <section id="receipt" class="receipt">
+        <div id="receiptContent"></div>
+    </section>
+
+    <hr>
+
+    <section class="history-section">
+
+        <h2>ORDER HISTORY</h2>
+
+        <div id="orderHistory"></div>
+
+        <button
+            type="button"
+            id="clearHistoryBtn"
+            class="clear-history-btn"
+        >
+            Clear Order History
+        </button>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 QCU Online Canteen</p>
+    <p>Quezon City University</p>
+</footer>
+
+<script src="js/Feature.js"></script>
+
+</body>
+</html>
