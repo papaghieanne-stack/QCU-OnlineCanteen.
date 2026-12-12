@@ -60,7 +60,6 @@ function showNotification(message) {
 
 
 // ===== CART BUTTONS =====
-
 document.addEventListener("click", function(e) {
 
     const button = e.target.closest("button");
@@ -433,6 +432,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     }
 
+   
     // ===== CLEAR ORDER HISTORY =====
 
     const clearHistoryButton = document.getElementById("clearHistoryBtn");
@@ -456,5 +456,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 "Clear Order History"
             );
 
-  }
+        });
+
+    }
+
 });
+
