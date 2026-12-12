@@ -456,38 +456,5 @@ document.addEventListener("DOMContentLoaded", function() {
                 "Clear Order History"
             );
 
-        });
-
-    }
-
-});
-  
-  // ===== FLOATING NOTIFICATION =====
-
-let notificationTimer;
-
-function showNotification(message) {
-    const notification = document.getElementById("notification");
-
-    if (!notification) return;
-
-    notification.textContent = message;
-    notification.classList.add("show");
-
-    clearTimeout(notificationTimer);
-
-    notificationTimer = setTimeout(function () {
-        notification.classList.remove("show");
-    }, 2500);
-}
-
-// Clear order history
-   const confirmed = confirm(
-    "Are you sure you want to place your order for ₱" +
-    total.toFixed(2) + "?"
-);
-
-if (!confirmed) return;
-
-}
+  }
 });
