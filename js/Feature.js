@@ -58,31 +58,32 @@ function showNotification(message) {
     }, 2500);
 }
 
-// ===== CART BUTTONS =====
+
+ // ===== CART BUTTONS =====
 document.addEventListener("click", function(e) {
-    const button = e.target.closest("button");
+    const button = e.target.closest(".plus, .minus, .remove");
     if (!button) return;
+
     const id = button.dataset.id;
     if (!id) return;
+
     if (button.classList.contains("plus")) {
         cart[id] = (cart[id] || 0) + 1;
-    }
+    } 
     else if (button.classList.contains("minus")) {
-        if (cart[id] > 0) {
-            cart[id]--;
-        }
+        cart[id] = (cart[id] || 0) - 1;
+
         if (cart[id] <= 0) {
             delete cart[id];
         }
-    }
+    } 
     else if (button.classList.contains("remove")) {
         delete cart[id];
     }
-    else {
-        return;
-    }
+
     saveCart();
     showQuantities();
+
     if (document.getElementById("order")) {
         showOrder();
     }
