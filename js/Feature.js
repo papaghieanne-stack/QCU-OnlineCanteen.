@@ -157,12 +157,11 @@ function displayReceipt(receipt) {
 
     const receiptSection = document.getElementById("receipt");
     const receiptContent = document.getElementById("receiptContent");
-            receiptSection.style.display = "none";
 
     if (!receiptSection || !receiptContent) return;
 
     let rows = "";
-
+  
     for (const item of receipt.items) {
         rows += `
             <tr>
@@ -264,13 +263,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (document.getElementById("order")) {
         showOrder();
-    }
-
-    // Restore latest receipt
-    const savedReceipt = JSON.parse(localStorage.getItem("lastReceipt"));
-
-    if (savedReceipt) {
-        displayReceipt(savedReceipt);
     }
 
     displayOrderHistory();
