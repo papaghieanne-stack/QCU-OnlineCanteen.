@@ -681,28 +681,30 @@ form select {
 }
 
 /* Floating Notification */
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 99999;
+#notification {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+
+    width: auto;
+    max-width: 300px;
+    z-index: 999999 !important;
 
     background: #1b3a6b;
-    color: #ffffff;
-    padding: 14px 22px;
+    color: white;
+    padding: 15px 22px;
     border-radius: 10px;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
 
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-15px);
-    transition: all 0.3s ease;
-
     pointer-events: none;
-}
 
-.notification.show {
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#notification.show {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
