@@ -1,6 +1,4 @@
 
-"use strict";
-
 // ===== MENU DATA =====
 
 const menu = [
@@ -23,6 +21,41 @@ const menu = [
     { id: 17, name: "Coke", price: 20, image: "images/Coke.jpg" }
 ];
 
+document.addEventListener("click", function (e) {
+    const button = e.target.closest(".add-to-cart, .plus, .minus, .remove");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+    if (!id) return;
+
+    if (button.classList.contains("add-to-cart") ||
+        button.classList.contains("plus")) {
+
+        cart[id] = (Number(cart[id]) || 0) + 1;
+        showNotification("Added to cart!");
+
+    } else if (button.classList.contains("minus")) {
+
+        if (cart[id] > 1) {
+            cart[id]--;
+        } else {
+            delete cart[id];
+        }
+
+    } else if (button.classList.contains("remove")) {
+
+        delete cart[id];
+        showNotification("Item removed!");
+    }
+    saveCart();
+    showQuantities();
+
+    if (document.getElementById("order")) {
+        showOrder();
+    }
+    
 // ===== NOTIFICATION =====
 
 function showNotification(message) {
