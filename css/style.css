@@ -679,14 +679,16 @@ form select {
         padding: 7px;
     }
 }
+
+/* Floating Notification */
 .notification {
     position: fixed;
     top: 20px;
     right: 20px;
-    z-index: 9999;
+    z-index: 99999;
 
     background: #1b3a6b;
-    color: white;
+    color: #ffffff;
     padding: 14px 22px;
     border-radius: 10px;
 
@@ -696,11 +698,12 @@ form select {
     visibility: hidden;
     transform: translateY(-15px);
     transition: all 0.3s ease;
+
+    pointer-events: none;
 }
 
 .notification.show {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
-}
 }
