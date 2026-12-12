@@ -427,4 +427,4 @@ document.addEventListener("DOMContentLoaded", function () {
             showNotification("Order history cleared.");
         });
     }
-
+}
