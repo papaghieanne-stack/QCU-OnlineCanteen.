@@ -285,47 +285,59 @@ document.addEventListener("DOMContentLoaded", function() {
 
     displayOrderHistory();
 
-    // CUSTOM CONFIRMATION MODAL
-    const confirmModal = document.getElementById("confirmModal");
-    const confirmMessage = document.getElementById("confirmMessage");
-    const cancelOrder = document.getElementById("cancelOrder");
-    const confirmOrder = document.getElementById("confirmOrder");
+    
+// ===== CUSTOM CONFIRMATION MODAL =====
 
-    let pendingAction = null;
+const confirmModal = document.getElementById("confirmModal");
+const confirmMessage = document.getElementById("confirmMessage");
+const cancelOrder = document.getElementById("cancelOrder");
+const confirmOrder = document.getElementById("confirmOrder");
 
-    function openConfirmModal(message, buttonText, action, title) {
+let pendingAction = null;
 
-        if (!confirmModal) return;
+function openConfirmModal(message, buttonText, action, title) {
 
-        confirmMessage.textContent = message;
-        confirmOrder.textContent = buttonText;
-
-        confirmModal.querySelector("h3").textContent = title;
-
-        pendingAction = action;
-
-        confirmModal.style.display = "flex";
+    if (!confirmModal || !confirmMessage || !cancelOrder || !confirmOrder) {
+        showNotification("Confirmation modal not found.");
+        return;
     }
 
-    function closeConfirmModal() {
-        confirmModal.style.display = "none";
-        pendingAction = null;
+    confirmMessage.textContent = message;
+    confirmOrder.textContent = buttonText;
+
+    const modalTitle = confirmModal.querySelector("h3");
+
+    if (modalTitle) {
+        modalTitle.textContent = title;
     }
 
-    cancelOrder.addEventListener("click", function() {
-        closeConfirmModal();
-    });
+    pendingAction = action;
+    confirmModal.style.display = "flex";
+}
 
+function closeConfirmModal() {
+    if (!confirmModal) return;
+
+    confirmModal.style.display = "none";
+    pendingAction = null;
+}
+
+if (cancelOrder) {
+    cancelOrder.addEventListener("click", closeConfirmModal);
+}
+
+if (confirmOrder) {
     confirmOrder.addEventListener("click", function() {
 
-        if (pendingAction) {
-            const action = pendingAction;
-            closeConfirmModal();
-            action();
-        }
+        if (!pendingAction) return;
+
+        const action = pendingAction;
+        closeConfirmModal();
+        action();
 
     });
-
+}
+  
     // ===== CHECKOUT FORM =====
 
     const checkoutForm = document.getElementById("checkoutForm");
