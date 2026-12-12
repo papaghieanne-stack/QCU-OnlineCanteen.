@@ -652,6 +652,33 @@ form select {
     }
 }
 
+/* RECEIPT MOBILE FIX */
+@media (max-width: 480px) {
+
+    #receipt {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    #receipt table {
+        width: 100%;
+        table-layout: fixed;
+        font-size: 12px;
+    }
+
+    #receipt th,
+    #receipt td {
+        padding: 6px 3px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    #receipt h2,
+    #receipt h3 {
+        font-size: 18px;
+    }
+}
+
 /* Floating Notification */
 #notification {
     position: fixed !important;
