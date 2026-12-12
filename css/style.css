@@ -679,4 +679,19 @@ form select {
         padding: 7px;
     }
 }
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #5B3823;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
 
+.notification.show {
+    display: block;
+}
