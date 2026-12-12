@@ -411,6 +411,3 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
-    }
-
-});
