@@ -157,6 +157,7 @@ function displayReceipt(receipt) {
 
     const receiptSection = document.getElementById("receipt");
     const receiptContent = document.getElementById("receiptContent");
+            receiptSection.style.display = "none";
 
     if (!receiptSection || !receiptContent) return;
 
