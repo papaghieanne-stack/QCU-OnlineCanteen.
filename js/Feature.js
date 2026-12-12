@@ -1,5 +1,4 @@
-
-// ===== MENU DATA =====
+ // ===== MENU DATA =====
 
 const menu = [
   { id: 1, name: "Chicken Adobo", price: 70, image: "images/Chicken Adobo.jpg" },
@@ -21,12 +20,31 @@ const menu = [
   { id: 17, name: "Coke", price: 20, image: "images/Coke.jpg" }
 ];
 
+// ===== CUSTOM NOTIFICATION =====
+
+function showNotification(message) {
+    const notification = document.getElementById("notification");
+
+    if (!notification) return;
+
+    notification.textContent = message;
+    notification.classList.add("show");
+
+    clearTimeout(notification.timer);
+
+    notification.timer = setTimeout(function() {
+        notification.classList.remove("show");
+    }, 2500);
+}
+
 // ===== CART =====
 
-let cart = JSON.parse(localStorage.getItem("cart")) || {};
+// Session storage keeps cart during refresh,
+// but it is cleared when the browser session ends.
+let cart = JSON.parse(sessionStorage.getItem("cart")) || {};
 
 function saveCart() {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    sessionStorage.setItem("cart", JSON.stringify(cart));
 }
 
 function showQuantities() {
@@ -53,11 +71,13 @@ document.addEventListener("click", function(e) {
 
     if (button.classList.contains("plus")) {
         cart[id] = (cart[id] || 0) + 1;
+        showNotification("Added to cart!");
     }
 
     else if (button.classList.contains("minus")) {
         if (cart[id] > 0) {
             cart[id]--;
+            showNotification("Quantity decreased.");
         }
 
         if (cart[id] <= 0) {
@@ -67,6 +87,7 @@ document.addEventListener("click", function(e) {
 
     else if (button.classList.contains("remove")) {
         delete cart[id];
+        showNotification("Item removed from cart.");
     }
 
     else {
@@ -95,7 +116,7 @@ function showOrder() {
 
     for (const item of menu) {
 
-        const qty = cart[item.id];
+        const qty = Number(cart[item.id]) || 0;
 
         if (qty > 0) {
 
@@ -123,7 +144,6 @@ function showOrder() {
     }
 
     orderTable.innerHTML = html;
-
     totalElement.textContent = "₱" + total.toFixed(2);
 }
 
@@ -256,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function() {
         showOrder();
     }
 
-    // Restore latest receipt after refresh
+    // Restore latest receipt
     const savedReceipt = JSON.parse(localStorage.getItem("lastReceipt"));
 
     if (savedReceipt) {
@@ -273,13 +293,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
             e.preventDefault();
 
-            // Check if cart is empty
             if (Object.keys(cart).length === 0) {
-                alert("Your cart is empty. Please add food items first.");
+                showNotification("Your cart is empty. Add food items first.");
                 return;
             }
 
-            // Get customer information
             const customer = document.getElementById("fullname").value.trim();
             const customerID = document.getElementById("customerID").value.trim();
             const customerType = document.getElementById("customerType").value;
@@ -287,11 +305,10 @@ document.addEventListener("DOMContentLoaded", function() {
             const payment = document.getElementById("payment").value;
 
             if (!customer || !pickupTime) {
-                alert("Please complete the required checkout information.");
+                showNotification("Please complete the required information.");
                 return;
             }
 
-            // Prepare purchased items
             let items = [];
             let total = 0;
 
@@ -316,7 +333,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             if (items.length === 0) {
-                alert("Your cart is empty.");
+                showNotification("Your cart is empty.");
                 return;
             }
 
@@ -327,7 +344,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!confirmed) return;
 
-            // Create receipt
             const receipt = {
                 orderNumber: "QCU-" + Date.now(),
                 date: new Date().toLocaleString(),
@@ -340,10 +356,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 total: total
             };
 
-            // Save receipt
             localStorage.setItem("lastReceipt", JSON.stringify(receipt));
 
-            // Save order history
             let history = JSON.parse(localStorage.getItem("orderHistory")) || [];
 
             history.unshift(receipt);
@@ -352,30 +366,31 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Clear cart after successful order
             cart = {};
-
             saveCart();
 
-            // Update display
             showQuantities();
             showOrder();
 
             displayReceipt(receipt);
             displayOrderHistory();
 
-            // Reset customer form
             checkoutForm.reset();
 
-            alert("Order placed successfully! Your receipt is ready.");
+            showNotification("Order placed successfully! Receipt is ready.");
 
-            // Scroll to receipt
-            document.getElementById("receipt").scrollIntoView({
-                behavior: "smooth"
-            });
+            const receiptElement = document.getElementById("receipt");
+
+            if (receiptElement) {
+                receiptElement.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
 
         });
     }
 
-    // Clear order history
+    // ===== CLEAR ORDER HISTORY =====
+
     const clearHistoryButton = document.getElementById("clearHistoryBtn");
 
     if (clearHistoryButton) {
@@ -390,7 +405,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
             displayOrderHistory();
 
+            showNotification("Order history cleared.");
         });
+    }
+
+});
+
     }
 
 });
