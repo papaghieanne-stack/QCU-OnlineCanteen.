@@ -1,4 +1,6 @@
 
+"use strict";
+
 // ===== MENU DATA =====
 
 const menu = [
@@ -21,56 +23,6 @@ const menu = [
     { id: 17, name: "Coke", price: 20, image: "images/Coke.jpg" }
 ];
 
-document.addEventListener("click", function (e) {
-    const button = e.target.closest(".add-to-cart, .plus, .minus, .remove");
-
-    if (!button) return;
-
-    const id = button.dataset.id;
-
-    if (!id) return;
-
-    if (button.classList.contains("add-to-cart") ||
-        button.classList.contains("plus")) {
-
-        cart[id] = (Number(cart[id]) || 0) + 1;
-        showNotification("Added to cart!");
-
-    } else if (button.classList.contains("minus")) {
-
-        if (cart[id] > 1) {
-            cart[id]--;
-        } else {
-            delete cart[id];
-        }
-
-    } else if (button.classList.contains("remove")) {
-
-        delete cart[id];
-        showNotification("Item removed!");
-    }
-    saveCart();
-    showQuantities();
-
-    if (document.getElementById("order")) {
-        showOrder();
-    }
-    
-// ===== NOTIFICATION =====
-
-function showNotification(message) {
-    const notification = document.getElementById("notification");
-
-    if (!notification) return;
-
-    notification.textContent = message;
-    notification.classList.add("show");
-
-    setTimeout(() => {
-        notification.classList.remove("show");
-    }, 2500);
-}
-
 // ===== CART =====
 
 function loadCart() {
@@ -92,15 +44,34 @@ function showQuantities() {
         const span = document.getElementById("qty-" + item.id);
 
         if (span) {
-            span.textContent = cart[item.id] || 0;
+            span.textContent = Number(cart[item.id]) || 0;
         }
     });
+}
+
+// ===== NOTIFICATION =====
+
+let notificationTimer;
+
+function showNotification(message) {
+    const notification = document.getElementById("notification");
+
+    if (!notification) return;
+
+    notification.textContent = message;
+    notification.classList.add("show");
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(function () {
+        notification.classList.remove("show");
+    }, 2500);
 }
 
 // ===== CART BUTTONS =====
 
 document.addEventListener("click", function (e) {
-    const button = e.target.closest(".plus, .minus, .remove");
+    const button = e.target.closest(".plus, .minus, .remove, .add-to-cart");
 
     if (!button) return;
 
@@ -108,24 +79,24 @@ document.addEventListener("click", function (e) {
 
     if (!id) return;
 
-    if (button.classList.contains("plus")) {
+    if (button.classList.contains("plus") ||
+        button.classList.contains("add-to-cart")) {
+
         cart[id] = (Number(cart[id]) || 0) + 1;
         showNotification("Added to cart!");
-    }
 
-    else if (button.classList.contains("minus")) {
-        if (cart[id] > 0) {
+    } else if (button.classList.contains("minus")) {
+
+        if ((Number(cart[id]) || 0) > 1) {
             cart[id]--;
-        }
-
-        if (cart[id] <= 0) {
+        } else {
             delete cart[id];
         }
 
         showNotification("Quantity updated.");
-    }
 
-    else if (button.classList.contains("remove")) {
+    } else if (button.classList.contains("remove")) {
+
         delete cart[id];
         showNotification("Item removed.");
     }
@@ -296,6 +267,7 @@ function displayOrderHistory() {
 // ===== CHECKOUT =====
 
 document.addEventListener("DOMContentLoaded", function () {
+
     showQuantities();
 
     if (document.getElementById("order")) {
@@ -325,11 +297,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            const customer = document.getElementById("fullname").value.trim();
-            const customerID = document.getElementById("customerID").value.trim();
-            const customerType = document.getElementById("customerType").value;
-            const pickupTime = document.getElementById("pickupTime").value;
-            const payment = document.getElementById("payment").value;
+            const fullnameElement = document.getElementById("fullname");
+            const customerIDElement = document.getElementById("customerID");
+            const customerTypeElement = document.getElementById("customerType");
+            const pickupTimeElement = document.getElementById("pickupTime");
+            const paymentElement = document.getElementById("payment");
+
+            if (!fullnameElement || !customerTypeElement ||
+                !pickupTimeElement || !paymentElement) {
+                showNotification("Checkout form fields are missing.");
+                return;
+            }
+
+            const customer = fullnameElement.value.trim();
+            const customerID = customerIDElement
+                ? customerIDElement.value.trim()
+                : "";
+
+            const customerType = customerTypeElement.value;
+            const pickupTime = pickupTimeElement.value;
+            const payment = paymentElement.value;
 
             if (!customer || !pickupTime) {
                 showNotification("Please complete the required information.");
@@ -389,6 +376,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             history.unshift(receipt);
+
             localStorage.setItem("orderHistory", JSON.stringify(history));
 
             // Clear cart after successful checkout
@@ -427,4 +415,6 @@ document.addEventListener("DOMContentLoaded", function () {
             showNotification("Order history cleared.");
         });
     }
-}
+
+});
+
