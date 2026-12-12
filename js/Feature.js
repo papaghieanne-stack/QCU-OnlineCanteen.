@@ -1,6 +1,4 @@
 
-"use strict";
-
 // ===== MENU DATA =====
 
 const menu = [
