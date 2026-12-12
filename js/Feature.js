@@ -431,8 +431,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
 
     }
-
-   
+  
     // ===== CLEAR ORDER HISTORY =====
 
     const clearHistoryButton = document.getElementById("clearHistoryBtn");
@@ -461,4 +460,3 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 });
-
