@@ -1,52 +1,42 @@
 
-"use strict";
-
 // ===== MENU DATA =====
 
 const menu = [
-    { id: 1, name: "Chicken Adobo", price: 70, image: "images/Chicken Adobo.jpg" },
-    { id: 2, name: "Tapsilog", price: 75, image: "images/Tapsilog.jpg" },
-    { id: 3, name: "Sisig Rice", price: 80, image: "images/Sisig Rice.jpg" },
-    { id: 4, name: "Siomai Rice", price: 50, image: "images/Siomai Rice.jpg" },
-    { id: 5, name: "Fried Chicken Rice", price: 75, image: "images/Fried Chicken Rice.jpg" },
-    { id: 6, name: "Tocilog", price: 70, image: "images/Tocilog.jpg" },
-    { id: 7, name: "Turon", price: 20, image: "images/Turon.jpg" },
-    { id: 8, name: "Banana Cue", price: 15, image: "images/Banana Cue.jpg" },
-    { id: 9, name: "Burger", price: 45, image: "images/Burger.jpg" },
-    { id: 10, name: "French Fries", price: 35, image: "images/French Fries.jpg" },
-    { id: 11, name: "Cheese Sticks", price: 25, image: "images/Cheese Sticks.jpg" },
-    { id: 12, name: "Kwek-Kwek", price: 25, image: "images/Kwek-Kwek.jpg" },
-    { id: 13, name: "Iced Tea", price: 25, image: "images/Iced Tea.jpg" },
-    { id: 14, name: "Buko Juice", price: 30, image: "images/Buko Juice.jpg" },
-    { id: 15, name: "Mango Juice", price: 25, image: "images/Mango Juice.jpg" },
-    { id: 16, name: "Bottled Water", price: 15, image: "images/Bottled Water.jpg" },
-    { id: 17, name: "Coke", price: 20, image: "images/Coke.jpg" }
+  { id: 1, name: "Chicken Adobo", price: 70, image: "images/Chicken Adobo.jpg" },
+  { id: 2, name: "Tapsilog", price: 75, image: "images/Tapsilog.jpg" },
+  { id: 3, name: "Sisig Rice", price: 80, image: "images/Sisig Rice.jpg" },
+  { id: 4, name: "Siomai Rice", price: 50, image: "images/Siomai Rice.jpg" },
+  { id: 5, name: "Fried Chicken Rice", price: 75, image: "images/Fried Chicken Rice.jpg" },
+  { id: 6, name: "Tocilog", price: 70, image: "images/Tocilog.jpg" },
+  { id: 7, name: "Turon", price: 20, image: "images/Turon.jpg" },
+  { id: 8, name: "Banana Cue", price: 15, image: "images/Banana Cue.jpg" },
+  { id: 9, name: "Burger", price: 45, image: "images/Burger.jpg" },
+  { id: 10, name: "French Fries", price: 35, image: "images/French Fries.jpg" },
+  { id: 11, name: "Cheese Sticks", price: 25, image: "images/Cheese Sticks.jpg" },
+  { id: 12, name: "Kwek-Kwek", price: 25, image: "images/Kwek-Kwek.jpg" },
+  { id: 13, name: "Iced Tea", price: 25, image: "images/Iced Tea.jpg" },
+  { id: 14, name: "Buko Juice", price: 30, image: "images/Buko Juice.jpg" },
+  { id: 15, name: "Mango Juice", price: 25, image: "images/Mango Juice.jpg" },
+  { id: 16, name: "Bottled Water", price: 15, image: "images/Bottled Water.jpg" },
+  { id: 17, name: "Coke", price: 20, image: "images/Coke.jpg" }
 ];
 
 // ===== CART =====
 
-function loadCart() {
-    try {
-        return JSON.parse(localStorage.getItem("cart")) || {};
-    } catch (error) {
-        return {};
-    }
-}
-
-let cart = loadCart();
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
 
 function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 function showQuantities() {
-    menu.forEach(function (item) {
+    for (const item of menu) {
         const span = document.getElementById("qty-" + item.id);
 
         if (span) {
-            span.textContent = Number(cart[item.id]) || 0;
+            span.textContent = cart[item.id] || 0;
         }
-    });
+    }
 }
 
 // ===== NOTIFICATION =====
@@ -70,8 +60,9 @@ function showNotification(message) {
 
 // ===== CART BUTTONS =====
 
-document.addEventListener("click", function (e) {
-    const button = e.target.closest(".plus, .minus, .remove, .add-to-cart");
+document.addEventListener("click", function(e) {
+
+    const button = e.target.closest("button");
 
     if (!button) return;
 
@@ -79,26 +70,26 @@ document.addEventListener("click", function (e) {
 
     if (!id) return;
 
-    if (button.classList.contains("plus") ||
-        button.classList.contains("add-to-cart")) {
+    if (button.classList.contains("plus")) {
+        cart[id] = (cart[id] || 0) + 1;
+    }
 
-        cart[id] = (Number(cart[id]) || 0) + 1;
-        showNotification("Added to cart!");
-
-    } else if (button.classList.contains("minus")) {
-
-        if ((Number(cart[id]) || 0) > 1) {
+    else if (button.classList.contains("minus")) {
+        if (cart[id] > 0) {
             cart[id]--;
-        } else {
-            delete cart[id];
         }
 
-        showNotification("Quantity updated.");
+        if (cart[id] <= 0) {
+            delete cart[id];
+        }
+    }
 
-    } else if (button.classList.contains("remove")) {
-
+    else if (button.classList.contains("remove")) {
         delete cart[id];
-        showNotification("Item removed.");
+    }
+
+    else {
+        return;
     }
 
     saveCart();
@@ -112,6 +103,7 @@ document.addEventListener("click", function (e) {
 // ===== DISPLAY ORDER =====
 
 function showOrder() {
+
     const orderTable = document.getElementById("order");
     const totalElement = document.getElementById("total");
 
@@ -120,25 +112,28 @@ function showOrder() {
     let html = "";
     let total = 0;
 
-    menu.forEach(function (item) {
-        const qty = Number(cart[item.id]) || 0;
+    for (const item of menu) {
+
+        const qty = cart[item.id];
 
         if (qty > 0) {
+
             const subtotal = item.price * qty;
+
             total += subtotal;
 
             html += `
                 <tr>
-                    <td>${escapeHTML(item.name)}</td>
+                    <td>${item.name}</td>
                     <td>₱${item.price.toFixed(2)}</td>
                     <td>${qty}</td>
                     <td>₱${subtotal.toFixed(2)}</td>
                 </tr>
             `;
         }
-    });
+    }
 
-    if (!html) {
+    if (html === "") {
         html = `
             <tr>
                 <td colspan="4">Your cart is currently empty.</td>
@@ -147,13 +142,14 @@ function showOrder() {
     }
 
     orderTable.innerHTML = html;
+
     totalElement.textContent = "₱" + total.toFixed(2);
 }
 
 // ===== HTML ESCAPE =====
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
+    return String(value).replace(/[&<>"']/g, function(char) {
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -166,27 +162,28 @@ function escapeHTML(value) {
     });
 }
 
-// ===== RECEIPT =====
+// ===== ORDER RECEIPT =====
 
 function displayReceipt(receipt) {
-    const section = document.getElementById("receipt");
-    const content = document.getElementById("receiptContent");
 
-    if (!section || !content || !receipt) return;
+    const receiptSection = document.getElementById("receipt");
+    const receiptContent = document.getElementById("receiptContent");
+
+    if (!receiptSection || !receiptContent) return;
 
     let rows = "";
 
-    receipt.items.forEach(function (item) {
+    for (const item of receipt.items) {
         rows += `
             <tr>
                 <td>${escapeHTML(item.name)}</td>
                 <td>${item.quantity}</td>
-                <td>₱${Number(item.subtotal).toFixed(2)}</td>
+                <td>₱${item.subtotal.toFixed(2)}</td>
             </tr>
         `;
-    });
+    }
 
-    content.innerHTML = `
+    receiptContent.innerHTML = `
         <h2>QCU ONLINE CANTEEN</h2>
         <h3>ORDER RECEIPT</h3>
 
@@ -196,7 +193,7 @@ function displayReceipt(receipt) {
         <p><strong>Customer Type:</strong> ${escapeHTML(receipt.customerType)}</p>
         <p><strong>Customer ID:</strong> ${escapeHTML(receipt.customerID || "N/A")}</p>
         <p><strong>Pickup Time:</strong> ${escapeHTML(receipt.pickupTime)}</p>
-        <p><strong>Payment:</strong> ${escapeHTML(receipt.payment)}</p>
+        <p><strong>Payment Method:</strong> ${escapeHTML(receipt.payment)}</p>
 
         <table>
             <thead>
@@ -206,67 +203,71 @@ function displayReceipt(receipt) {
                     <th>Subtotal</th>
                 </tr>
             </thead>
-            <tbody>${rows}</tbody>
+            <tbody>
+                ${rows}
+            </tbody>
         </table>
 
         <p class="receipt-total">
-            Total: ₱${Number(receipt.total).toFixed(2)}
+            Total: ₱${receipt.total.toFixed(2)}
         </p>
 
-        <p>Thank you for ordering at QCU Online Canteen!</p>
+        <p class="receipt-thanks">
+            Thank you for ordering at QCU Online Canteen!
+        </p>
 
         <button type="button" id="printReceiptBtn" class="print-btn">
             Print Receipt
         </button>
     `;
 
-    section.style.display = "block";
+    receiptSection.style.display = "block";
 
-    document.getElementById("printReceiptBtn").onclick = function () {
-        window.print();
-    };
+    const printButton = document.getElementById("printReceiptBtn");
+
+    if (printButton) {
+        printButton.addEventListener("click", function() {
+            window.print();
+        });
+    }
 }
 
 // ===== ORDER HISTORY =====
 
 function displayOrderHistory() {
-    const container = document.getElementById("orderHistory");
 
-    if (!container) return;
+    const historyContainer = document.getElementById("orderHistory");
 
-    let history = [];
+    if (!historyContainer) return;
 
-    try {
-        history = JSON.parse(localStorage.getItem("orderHistory")) || [];
-    } catch (error) {
-        history = [];
-    }
+    const history = JSON.parse(localStorage.getItem("orderHistory")) || [];
 
     if (history.length === 0) {
-        container.innerHTML = "<p>No previous orders found.</p>";
+        historyContainer.innerHTML = "<p>No previous orders found.</p>";
         return;
     }
 
     let html = "";
 
-    history.forEach(function (order) {
+    for (const order of history) {
+
         html += `
             <div class="history-card">
                 <h3>Order ${escapeHTML(order.orderNumber)}</h3>
                 <p><strong>Date:</strong> ${escapeHTML(order.date)}</p>
                 <p><strong>Customer:</strong> ${escapeHTML(order.customer)}</p>
-                <p><strong>Total:</strong> ₱${Number(order.total).toFixed(2)}</p>
+                <p><strong>Total:</strong> ₱${order.total.toFixed(2)}</p>
                 <p><strong>Payment:</strong> ${escapeHTML(order.payment)}</p>
             </div>
         `;
-    });
+    }
 
-    container.innerHTML = html;
+    historyContainer.innerHTML = html;
 }
 
 // ===== CHECKOUT =====
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
 
     showQuantities();
 
@@ -274,14 +275,11 @@ document.addEventListener("DOMContentLoaded", function () {
         showOrder();
     }
 
-    try {
-        const savedReceipt = JSON.parse(localStorage.getItem("lastReceipt"));
+    // Restore latest receipt after refresh
+    const savedReceipt = JSON.parse(localStorage.getItem("lastReceipt"));
 
-        if (savedReceipt) {
-            displayReceipt(savedReceipt);
-        }
-    } catch (error) {
-        localStorage.removeItem("lastReceipt");
+    if (savedReceipt) {
+        displayReceipt(savedReceipt);
     }
 
     displayOrderHistory();
@@ -289,47 +287,39 @@ document.addEventListener("DOMContentLoaded", function () {
     const checkoutForm = document.getElementById("checkoutForm");
 
     if (checkoutForm) {
-        checkoutForm.addEventListener("submit", function (e) {
+
+        checkoutForm.addEventListener("submit", function(e) {
+
             e.preventDefault();
 
+            // Check if cart is empty
             if (Object.keys(cart).length === 0) {
-                showNotification("Your cart is empty. Add food items first.");
+                alert("Your cart is empty. Please add food items first.");
                 return;
             }
 
-            const fullnameElement = document.getElementById("fullname");
-            const customerIDElement = document.getElementById("customerID");
-            const customerTypeElement = document.getElementById("customerType");
-            const pickupTimeElement = document.getElementById("pickupTime");
-            const paymentElement = document.getElementById("payment");
-
-            if (!fullnameElement || !customerTypeElement ||
-                !pickupTimeElement || !paymentElement) {
-                showNotification("Checkout form fields are missing.");
-                return;
-            }
-
-            const customer = fullnameElement.value.trim();
-            const customerID = customerIDElement
-                ? customerIDElement.value.trim()
-                : "";
-
-            const customerType = customerTypeElement.value;
-            const pickupTime = pickupTimeElement.value;
-            const payment = paymentElement.value;
+            // Get customer information
+            const customer = document.getElementById("fullname").value.trim();
+            const customerID = document.getElementById("customerID").value.trim();
+            const customerType = document.getElementById("customerType").value;
+            const pickupTime = document.getElementById("pickupTime").value;
+            const payment = document.getElementById("payment").value;
 
             if (!customer || !pickupTime) {
-                showNotification("Please complete the required information.");
+                alert("Please complete the required checkout information.");
                 return;
             }
 
+            // Prepare purchased items
             let items = [];
             let total = 0;
 
-            menu.forEach(function (item) {
+            for (const item of menu) {
+
                 const quantity = Number(cart[item.id]) || 0;
 
                 if (quantity > 0) {
+
                     const subtotal = item.price * quantity;
 
                     items.push({
@@ -342,17 +332,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     total += subtotal;
                 }
-            });
+            }
 
             if (items.length === 0) {
-                showNotification("Your cart is empty.");
+                alert("Your cart is empty.");
                 return;
             }
 
-            if (!confirm("Confirm order total ₱" + total.toFixed(2) + "?")) {
-                return;
-            }
+            const confirmed = confirm(
+                "Are you sure you want to place your order for ₱" +
+                total.toFixed(2) + "?"
+            );
 
+            if (!confirmed) return;
+
+            // Create receipt
             const receipt = {
                 orderNumber: "QCU-" + Date.now(),
                 date: new Date().toLocaleString(),
@@ -365,56 +359,57 @@ document.addEventListener("DOMContentLoaded", function () {
                 total: total
             };
 
+            // Save receipt
             localStorage.setItem("lastReceipt", JSON.stringify(receipt));
 
-            let history = [];
-
-            try {
-                history = JSON.parse(localStorage.getItem("orderHistory")) || [];
-            } catch (error) {
-                history = [];
-            }
+            // Save order history
+            let history = JSON.parse(localStorage.getItem("orderHistory")) || [];
 
             history.unshift(receipt);
 
             localStorage.setItem("orderHistory", JSON.stringify(history));
 
-            // Clear cart after successful checkout
+            // Clear cart after successful order
             cart = {};
+
             saveCart();
 
+            // Update display
             showQuantities();
             showOrder();
 
             displayReceipt(receipt);
             displayOrderHistory();
 
+            // Reset customer form
             checkoutForm.reset();
 
-            showNotification("Order placed successfully!");
+            alert("Order placed successfully! Your receipt is ready.");
 
-            const receiptSection = document.getElementById("receipt");
+            // Scroll to receipt
+            document.getElementById("receipt").scrollIntoView({
+                behavior: "smooth"
+            });
 
-            if (receiptSection) {
-                receiptSection.scrollIntoView({ behavior: "smooth" });
-            }
         });
     }
 
-    // ===== CLEAR HISTORY =====
+    // Clear order history
+    const clearHistoryButton = document.getElementById("clearHistoryBtn");
 
-    const clearButton = document.getElementById("clearHistoryBtn");
+    if (clearHistoryButton) {
 
-    if (clearButton) {
-        clearButton.addEventListener("click", function () {
-            if (!confirm("Clear order history?")) return;
+        clearHistoryButton.addEventListener("click", function() {
+
+            const confirmed = confirm("Are you sure you want to clear your order history?");
+
+            if (!confirmed) return;
 
             localStorage.removeItem("orderHistory");
+
             displayOrderHistory();
 
-            showNotification("Order history cleared.");
         });
     }
 
 });
-
