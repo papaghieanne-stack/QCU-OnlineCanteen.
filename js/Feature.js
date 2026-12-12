@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Check if cart is empty
             if (Object.keys(cart).length === 0) {
-                alert("Your cart is empty. Please add food items first.");
+          showNotification("Your cart is empty. Please add food items first.");
                 return;
             }
 
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const payment = document.getElementById("payment").value;
 
             if (!customer || !pickupTime) {
-                alert("Please complete the required checkout information.");
+          showNotification("Please complete the required checkout information.");
                 return;
             }
 
@@ -336,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             if (items.length === 0) {
-                alert("Your cart is empty.");
+          showNotification("Your cart is empty.");
                 return;
             }
 
@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function() {
             // Reset customer form
             checkoutForm.reset();
 
-            alert("Order placed successfully! Your receipt is ready.");
+        showNotification("Order placed successfully! Your receipt is ready.");
 
             // Scroll to receipt
             document.getElementById("receipt").scrollIntoView({
