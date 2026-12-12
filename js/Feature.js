@@ -266,6 +266,7 @@ function displayOrderHistory() {
     historyContainer.innerHTML = html;
 }
 
+
 // ===== CHECKOUT =====
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -276,7 +277,7 @@ document.addEventListener("DOMContentLoaded", function() {
         showOrder();
     }
 
-    // Restore latest receipt after refresh
+    // Restore latest receipt
     const savedReceipt = JSON.parse(localStorage.getItem("lastReceipt"));
 
     if (savedReceipt) {
@@ -284,6 +285,49 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     displayOrderHistory();
+
+    // CUSTOM CONFIRMATION MODAL
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmMessage = document.getElementById("confirmMessage");
+    const cancelOrder = document.getElementById("cancelOrder");
+    const confirmOrder = document.getElementById("confirmOrder");
+
+    let pendingAction = null;
+
+    function openConfirmModal(message, buttonText, action, title) {
+
+        if (!confirmModal) return;
+
+        confirmMessage.textContent = message;
+        confirmOrder.textContent = buttonText;
+
+        confirmModal.querySelector("h3").textContent = title;
+
+        pendingAction = action;
+
+        confirmModal.style.display = "flex";
+    }
+
+    function closeConfirmModal() {
+        confirmModal.style.display = "none";
+        pendingAction = null;
+    }
+
+    cancelOrder.addEventListener("click", function() {
+        closeConfirmModal();
+    });
+
+    confirmOrder.addEventListener("click", function() {
+
+        if (pendingAction) {
+            const action = pendingAction;
+            closeConfirmModal();
+            action();
+        }
+
+    });
+
+    // ===== CHECKOUT FORM =====
 
     const checkoutForm = document.getElementById("checkoutForm");
 
@@ -293,13 +337,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
             e.preventDefault();
 
-            // Check if cart is empty
             if (Object.keys(cart).length === 0) {
-          showNotification("Your cart is empty. Please add food items first.");
+                showNotification("Your cart is empty. Please add food items first.");
                 return;
             }
 
-            // Get customer information
             const customer = document.getElementById("fullname").value.trim();
             const customerID = document.getElementById("customerID").value.trim();
             const customerType = document.getElementById("customerType").value;
@@ -307,11 +349,10 @@ document.addEventListener("DOMContentLoaded", function() {
             const payment = document.getElementById("payment").value;
 
             if (!customer || !pickupTime) {
-          showNotification("Please complete the required checkout information.");
+                showNotification("Please complete the required checkout information.");
                 return;
             }
 
-            // Prepare purchased items
             let items = [];
             let total = 0;
 
@@ -336,18 +377,11 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             if (items.length === 0) {
-          showNotification("Your cart is empty.");
+                showNotification("Your cart is empty.");
                 return;
             }
 
-            const confirmed = confirm(
-                "Are you sure you want to place your order for ₱" +
-                total.toFixed(2) + "?"
-            );
-
-            if (!confirmed) return;
-
-            // Create receipt
+            // Prepare receipt
             const receipt = {
                 orderNumber: "QCU-" + Date.now(),
                 date: new Date().toLocaleString(),
@@ -360,40 +394,73 @@ document.addEventListener("DOMContentLoaded", function() {
                 total: total
             };
 
-            // Save receipt
-            localStorage.setItem("lastReceipt", JSON.stringify(receipt));
+            // CUSTOM PLACE ORDER CONFIRMATION
+            openConfirmModal(
+                "Are you sure you want to place your order for ₱" + total.toFixed(2) + "?",
+                "Place Order",
+                function() {
 
-            // Save order history
-            let history = JSON.parse(localStorage.getItem("orderHistory")) || [];
+                    localStorage.setItem("lastReceipt", JSON.stringify(receipt));
 
-            history.unshift(receipt);
+                    let history = JSON.parse(localStorage.getItem("orderHistory")) || [];
 
-            localStorage.setItem("orderHistory", JSON.stringify(history));
+                    history.unshift(receipt);
 
-            // Clear cart after successful order
-            cart = {};
+                    localStorage.setItem("orderHistory", JSON.stringify(history));
 
-            saveCart();
+                    cart = {};
+                    saveCart();
 
-            // Update display
-            showQuantities();
-            showOrder();
+                    showQuantities();
+                    showOrder();
 
-            displayReceipt(receipt);
-            displayOrderHistory();
+                    displayReceipt(receipt);
+                    displayOrderHistory();
 
-            // Reset customer form
-            checkoutForm.reset();
+                    checkoutForm.reset();
 
-        showNotification("Order placed successfully! Your receipt is ready.");
+                    showNotification("Order placed successfully! Your receipt is ready.");
 
-            // Scroll to receipt
-            document.getElementById("receipt").scrollIntoView({
-                behavior: "smooth"
-            });
+                    document.getElementById("receipt").scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+                },
+                "Confirm Order"
+            );
 
         });
+
     }
+
+    // ===== CLEAR ORDER HISTORY =====
+
+    const clearHistoryButton = document.getElementById("clearHistoryBtn");
+
+    if (clearHistoryButton) {
+
+        clearHistoryButton.addEventListener("click", function() {
+
+            openConfirmModal(
+                "Are you sure you want to clear your order history?",
+                "Yes, Clear",
+                function() {
+
+                    localStorage.removeItem("orderHistory");
+
+                    displayOrderHistory();
+
+                    showNotification("Order history cleared successfully!");
+
+                },
+                "Clear Order History"
+            );
+
+        });
+
+    }
+
+});
   
   // ===== FLOATING NOTIFICATION =====
 
