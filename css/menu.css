@@ -111,3 +111,12 @@
         grid-template-columns: 1fr;
     }
 }
+/* ----- Card grid ----- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
